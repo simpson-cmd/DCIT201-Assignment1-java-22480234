@@ -12,3 +12,12 @@ Compile from the repository root
   ```bash
   javac -d out src/q1/*.java
   java -cp out q1.Main
+
+  ## Encapsulation Design Notes
+
+- **Why there is no `setBalance()`:** Allowing an arbitrary setter would let callers bypass deposit/withdrawal rules, skip PIN checks, ignore `DAILY_LIMIT`, corrupt `withdrawnToday`, and avoid incrementing `transactionCount`. Balance mutations must only happen through validated operations (`deposit`, `withdraw`, `transfer`).
+- **Why there is no `getPin()`:** Exposing the PIN leaks credentials to any caller in the same process, defeating authentication and making replay/unauthorized withdrawals trivial. Verification belongs inside the class (`withdraw`, `transfer`, `changePin`).
+- **What could go wrong if `balance` were `public`:**
+  - External code could set `balance` to a negative number or `NaN`/`Infinity`.
+  - Attackers or buggy modules could drain funds without a PIN or receipt.
+  - Daily limits and audit/transaction counts would fall out of sync with actual balance changes, breaking reconciliation and trust.
