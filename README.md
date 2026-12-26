@@ -21,3 +21,19 @@ Compile from the repository root
   - External code could set `balance` to a negative number or `NaN`/`Infinity`.
   - Attackers or buggy modules could drain funds without a PIN or receipt.
   - Daily limits and audit/transaction counts would fall out of sync with actual balance changes, breaking reconciliation and trust.
+  ## Inheritance Hierarchy
+
+Vehicle
+├── Trotro
+├── Taxi
+└── IntercityBus
+    └── VipBus
+
+## Overriding `getRegistrationNumber()` in `Taxi`
+
+Compiler error (when adding `@Override public String getRegistrationNumber() { return "override"; }` in `Taxi`):
+
+error: getRegistrationNumber() in Taxi cannot override getRegistrationNumber() in Vehicle
+  overridden method is final
+
+Why it happens: `getRegistrationNumber()` is declared `final` in `Vehicle` to lock down the vehicle's identity so subclasses cannot alter or spoof its registration number.
