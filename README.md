@@ -37,3 +37,8 @@ error: getRegistrationNumber() in Taxi cannot override getRegistrationNumber() i
   overridden method is final
 
 Why it happens: `getRegistrationNumber()` is declared `final` in `Vehicle` to lock down the vehicle's identity so subclasses cannot alter or spoof its registration number.
+## Polymorphism in Staff Payroll
+
+- **Compile-time polymorphism (method overloading):** `Payroll.calculateBonus(Employee e)` and `Payroll.calculateBonus(Employee e, double percent)` share the same name with different parameter lists; the compiler picks which overload to call based on the arguments at compile time.
+- **Run-time polymorphism (method overriding & dynamic dispatch):** `calculatePay()`, `getRole()`, and `toString()` are overridden in subclasses. In `Employee.toString()`, calling `getRole()` and `calculatePay()` uses dynamic dispatch so each object runs its own runtime implementation.
+- **Why `Employee[]` prints the correct role:** The array's compile-time type is `Employee[]`, but each element holds a runtime instance (`Employee`, `HourlyEmployee`, `CommissionEmployee`, or `Intern`). Java resolves overridden instance methods using the actual object type at runtime, not the array/reference type.
